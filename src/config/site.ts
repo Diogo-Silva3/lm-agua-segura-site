@@ -8,7 +8,7 @@ export const siteConfig = {
   instagramMaterial: "https://www.instagram.com/seguraagualm/",
   whatsapp: "5581986879242",
   phoneDisplay: "(81) 98687-9242",
-  email: "lmaguasegura@outlook.com",
+  email: "contato@lmaguasegura.com",
   region: "Pernambuco",
   technicalDirector: "Luiz Mário Lourenço",
   teamExperienceYears: 30,

@@ -7,7 +7,7 @@ describe("Dados fornecidos pelo cliente", () => {
     expect(new URL(whatsappLink()).pathname).toBe("/5581986879242");
   });
   it("preserva o e-mail oficial", () => {
-    expect(siteConfig.email).toBe("lmaguasegura@outlook.com");
+    expect(siteConfig.email).toBe("contato@lmaguasegura.com");
   });
   it("limita a região informada a Pernambuco", () => {
     expect(siteConfig.region).toBe("Pernambuco");

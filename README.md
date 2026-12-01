@@ -6,7 +6,7 @@ This project was built with [Lovable](https://lovable.dev).
 
 Cabeçalho sem acesso a sistema, apresentação principal, Quem somos com foto do diretor técnico, oito serviços com filtros e páginas de detalhes, contato/orçamento por WhatsApp, rodapé e botão flutuante.
 
-Contatos: (81) 98687-9242 e lmaguasegura@outlook.com. Atendimento em Pernambuco. Configurações centralizadas em `src/config/site.ts`; serviços em `src/config/services.ts`.
+Contatos: (81) 98687-9242 e contato@lmaguasegura.com. Atendimento em Pernambuco. Configurações centralizadas em `src/config/site.ts`; serviços em `src/config/services.ts`.
 
 Missão, visão, valores, diferenciais e descrições ampliadas permanecem PROVISÓRIOS para revisão do cliente. A imagem principal é uma ilustração gerada por IA, não uma instalação real da empresa. A foto do diretor foi recortada do material fornecido; recomenda-se substituir por uma original de maior resolução quando disponível.
 
