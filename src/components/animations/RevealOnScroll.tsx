@@ -35,30 +35,39 @@ export function RevealOnScroll({
 
     const animateConfig: gsap.TweenVars = {
       opacity: 1,
-      duration,
+      duration: duration * 1.5,
       delay,
-      ease: "power3.out",
+      ease: "back.out(1.4)",
     };
 
     switch (direction) {
       case "up":
-        initialConfig.y = 60;
+        initialConfig.y = 120;
+        initialConfig.scale = 0.8;
         animateConfig.y = 0;
+        animateConfig.scale = 1;
         break;
       case "down":
-        initialConfig.y = -60;
+        initialConfig.y = -120;
+        initialConfig.scale = 0.8;
         animateConfig.y = 0;
+        animateConfig.scale = 1;
         break;
       case "left":
-        initialConfig.x = 60;
+        initialConfig.x = 150;
+        initialConfig.rotateY = 25;
         animateConfig.x = 0;
+        animateConfig.rotateY = 0;
         break;
       case "right":
-        initialConfig.x = -60;
+        initialConfig.x = -150;
+        initialConfig.rotateY = -25;
         animateConfig.x = 0;
+        animateConfig.rotateY = 0;
         break;
       case "fade":
-        // Apenas fade, sem movimento
+        initialConfig.scale = 0.9;
+        animateConfig.scale = 1;
         break;
     }
 
