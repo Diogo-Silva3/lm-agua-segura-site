@@ -24,6 +24,7 @@ export function Solutions() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
           className="max-w-2xl"
+          data-aos="fade-up"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-ocean">Soluções e serviços</span>
           <h2 className="mt-3 text-3xl font-extrabold text-deep sm:text-5xl">
@@ -61,6 +62,8 @@ export function Solutions() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0, transition: { delay: i * 0.06, duration: 0.5 } }}
                   whileHover={reduce ? {} : { y: -8 }}
+                  data-aos="fade-up"
+                  data-aos-delay={i * 100}
                 >
                   <Link
                     to="/solucoes/$slug"

@@ -95,9 +95,15 @@ export function About() {
             <h3 className="mt-3 text-2xl font-extrabold text-deep sm:text-4xl">Por que escolher a LM Água Segura</h3>
           </motion.div>
           <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {differentials.map(({ icon: Icon, title, text }) => (
-              <motion.li key={title} variants={fade} whileHover={reduce ? {} : { y: -6 }}
-                className="group rounded-2xl border border-deep/10 bg-card p-6 transition-shadow hover:shadow-glow">
+            {differentials.map(({ icon: Icon, title, text }, index) => (
+              <motion.li 
+                key={title} 
+                variants={fade} 
+                whileHover={reduce ? {} : { y: -6 }}
+                className="group rounded-2xl border border-deep/10 bg-card p-6 transition-shadow hover:shadow-glow"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
                 <Icon className="h-8 w-8 text-ocean transition-colors group-hover:text-eco" />
                 <h4 className="mt-4 font-display font-bold text-deep">{title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-deep/70">{text}</p>
