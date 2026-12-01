@@ -38,18 +38,18 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {siteConfig.nav.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 className={cn(
-                  "group relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "group relative rounded-lg px-4 py-2.5 text-base font-semibold transition-colors",
                   scrolled ? "text-deep hover:text-ocean" : "text-ice hover:text-cyan",
                 )}
               >
                 {item.label}
-                <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-water transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="absolute inset-x-4 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-water transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             </li>
           ))}
