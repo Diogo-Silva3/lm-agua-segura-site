@@ -2,6 +2,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Target, Eye, HeartHandshake, ShieldCheck, Cpu, Leaf, Users, Wrench, FileWarning } from "lucide-react";
 import directorPhoto from "@/assets/luiz-mario-lourenco.jpg.asset.json";
 import { siteConfig } from "@/config/site";
+import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
+import { ParallaxElement } from "@/components/animations/ParallaxElement";
 
 // PROVISÓRIO: todos os textos institucionais abaixo devem ser revisados pelo cliente.
 const pillars = [
@@ -90,18 +92,22 @@ export function About() {
 
         {/* Diferenciais */}
         <div id="diferenciais" className="mt-24 scroll-mt-24">
-          <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }} className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-eco">Diferenciais</span>
-            <h3 className="mt-3 text-2xl font-extrabold text-deep sm:text-4xl">Por que escolher a LM Água Segura</h3>
-          </motion.div>
+          <RevealOnScroll direction="up" duration={0.8}>
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-eco">Diferenciais</span>
+              <h3 className="mt-3 text-2xl font-extrabold text-deep sm:text-4xl">Por que escolher a LM Água Segura</h3>
+            </div>
+          </RevealOnScroll>
           <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {differentials.map(({ icon: Icon, title, text }) => (
-              <motion.li key={title} variants={fade} whileHover={reduce ? {} : { y: -6 }}
-                className="group rounded-2xl border border-deep/10 bg-card p-6 transition-shadow hover:shadow-glow">
-                <Icon className="h-8 w-8 text-ocean transition-colors group-hover:text-eco" />
-                <h4 className="mt-4 font-display font-bold text-deep">{title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-deep/70">{text}</p>
-              </motion.li>
+            {differentials.map(({ icon: Icon, title, text }, index) => (
+              <RevealOnScroll key={title} direction="up" delay={index * 0.1} duration={0.6}>
+                <motion.li whileHover={reduce ? {} : { y: -6 }}
+                  className="group rounded-2xl border border-deep/10 bg-card p-6 transition-shadow hover:shadow-glow h-full">
+                  <Icon className="h-8 w-8 text-ocean transition-colors group-hover:text-eco" />
+                  <h4 className="mt-4 font-display font-bold text-deep">{title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-deep/70">{text}</p>
+                </motion.li>
+              </RevealOnScroll>
             ))}
           </motion.ul>
           <DraftNote />
