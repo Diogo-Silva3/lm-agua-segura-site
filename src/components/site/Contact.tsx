@@ -32,9 +32,22 @@ export function Contact() {
               <a href={whatsappLink("Olá! Gostaria de solicitar um orçamento à LM Água Segura. Minha demanda é:")} target="_blank" rel="noopener noreferrer"><MessageCircle /> Solicitar orçamento <ArrowUpRight /></a>
             </Button>
           </div>
-          <div className="border-t border-ice/20 pt-6">
-            <a href={`tel:+${siteConfig.whatsapp}`} className="flex items-center gap-3 text-xl font-semibold text-ice hover:text-cyan"><Phone className="h-5 w-5 shrink-0 text-cyan" />{siteConfig.phoneDisplay}</a>
-            <a href={`mailto:${siteConfig.email}`} className="mt-4 flex items-center gap-3 text-sm text-ice hover:text-cyan sm:text-lg"><Mail className="h-5 w-5 shrink-0 text-cyan" /><span className="break-all">{siteConfig.email}</span></a>
+          <div className="border-t border-ice/20 pt-6 space-y-4">
+            <a href={`tel:+${siteConfig.whatsapp}`} className="flex items-center gap-3 text-xl font-semibold text-ice hover:text-cyan transition-colors">
+              <Phone className="h-5 w-5 shrink-0 text-cyan" />{siteConfig.phoneDisplay}
+            </a>
+            <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 text-sm text-ice hover:text-cyan sm:text-lg transition-colors">
+              <Mail className="h-5 w-5 shrink-0 text-cyan" /><span className="break-all">{siteConfig.email}</span>
+            </a>
+            <div className="flex items-start gap-3 text-sm text-ice/90 sm:text-base">
+              <MapPin className="h-5 w-5 shrink-0 text-cyan mt-0.5" />
+              <div>
+                <p className="font-medium">{siteConfig.address.street}</p>
+                <p>{siteConfig.address.complement}</p>
+                <p>{siteConfig.address.neighborhood}, {siteConfig.address.city} - {siteConfig.address.state}</p>
+                <p className="text-ice/70">CEP: {siteConfig.address.zipCode}</p>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

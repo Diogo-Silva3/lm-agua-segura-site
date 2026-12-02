@@ -9,6 +9,15 @@ export const siteConfig = {
   whatsapp: "5581998771854",
   phoneDisplay: "(81) 9 9877-1854",
   email: "contato@lmaguasegura.com",
+  address: {
+    street: "Rua Miguel Arcanjo, 21",
+    neighborhood: "Piedade",
+    complement: "Sala 013 - Galeria Piedade Trade Center",
+    zipCode: "54410-050",
+    city: "Jaboatão dos Guararapes",
+    state: "PE",
+    full: "Rua Miguel Arcanjo, 21, Sala 013 - Galeria Piedade Trade Center, Piedade, Jaboatão dos Guararapes - PE, CEP: 54410-050"
+  },
   region: "Pernambuco",
   technicalDirector: "Luiz Mário Lourenço",
   teamExperienceYears: 30,
