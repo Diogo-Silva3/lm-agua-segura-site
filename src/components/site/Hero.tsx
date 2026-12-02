@@ -22,33 +22,23 @@ export function Hero() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "25%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.05, reduce ? 1.05 : 1.15]);
 
   return (
     <section id="inicio" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-deep">
       <motion.div 
-        style={{ y, scale }} 
+        style={{ y }} 
         className="absolute inset-0"
       >
-        <motion.img
-          src={heroImg}
-          alt="Estação de tratamento de água com tanques circulares ao entardecer"
-          width={1920}
-          height={1088}
-          fetchPriority="high"
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster={heroImg}
           className="h-full w-full object-cover"
-          animate={{ 
-            scale: [1, 1.2, 1],
-            x: [0, -40, 0],
-            y: [0, -20, 0]
-          }}
-          transition={{
-            duration: 15,
-            ease: "easeInOut",
-            repeat: Infinity,
-            repeatDelay: 0
-          }}
-        />
+        >
+          <source src="/media/Scraper_bridge_rotating_in_tank_b9995eb1.mp4" type="video/mp4" />
+        </video>
       </motion.div>
       <div className="bg-hero-overlay absolute inset-0" />
       <div aria-hidden className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-cyan/10 blur-3xl" />
