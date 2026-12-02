@@ -1,9 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Target, Eye, HeartHandshake, ShieldCheck, Cpu, Leaf, Users, Wrench, FileWarning } from "lucide-react";
+import { Target, Eye, HeartHandshake, ShieldCheck, Cpu, Leaf, Users, Wrench } from "lucide-react";
 import directorPhoto from "@/assets/luiz-mario-lourenco.jpg.asset.json";
 import { siteConfig } from "@/config/site";
 
-// PROVISÓRIO: todos os textos institucionais abaixo devem ser revisados pelo cliente.
 const pillars = [
   { icon: Target, title: "Missão", text: "Oferecer soluções em tratamento de água e efluentes que garantam qualidade, segurança e conformidade, com responsabilidade ambiental." },
   { icon: Eye, title: "Visão", text: "Ser reconhecida como parceira de confiança em tecnologia para água segura, contribuindo para um futuro mais sustentável." },
@@ -23,14 +22,6 @@ const fade = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
 };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
-
-function DraftNote() {
-  return (
-    <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan/10 px-3 py-1 text-xs font-medium text-ocean">
-      <FileWarning className="h-3.5 w-3.5" /> Conteúdo provisório — aguardando revisão do cliente
-    </p>
-  );
-}
 
 export function About() {
   const reduce = useReducedMotion();
@@ -74,8 +65,7 @@ export function About() {
           </motion.div>
         </div>
 
-        <div className="mt-12"><DraftNote /></div>
-        {/* Missão, visão, valores: propostas para revisão */}
+        {/* Missão, visão, valores */}
         <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mt-24 grid gap-5 md:grid-cols-3">
           {pillars.map(({ icon: Icon, title, text }) => (
             <motion.li key={title} variants={fade} whileHover={tilt} style={{ transformPerspective: 900 }}
@@ -110,7 +100,6 @@ export function About() {
               </motion.li>
             ))}
           </motion.ul>
-          <DraftNote />
         </div>
       </div>
     </section>

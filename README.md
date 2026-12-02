@@ -8,7 +8,7 @@ Cabeçalho sem acesso a sistema, apresentação principal, Quem somos com foto d
 
 Contatos: (81) 98687-9242 e contato@lmaguasegura.com. Atendimento em Pernambuco. Configurações centralizadas em `src/config/site.ts`; serviços em `src/config/services.ts`.
 
-Missão, visão, valores, diferenciais e descrições ampliadas permanecem PROVISÓRIOS para revisão do cliente. A imagem principal é uma ilustração gerada por IA, não uma instalação real da empresa. A foto do diretor foi recortada do material fornecido; recomenda-se substituir por uma original de maior resolução quando disponível.
+A imagem principal é uma ilustração gerada por IA, não uma instalação real da empresa. Recomenda-se substituir por fotos reais de projetos da LM Água Segura. A foto do diretor foi recortada do material fornecido; substituir por uma original de maior resolução quando disponível.
 
 Catálogo de produtos, galeria de projetos, seção dedicada de sustentabilidade, feed do Instagram e formulário com envio próprio não fazem parte desta versão. Os contatos e orçamentos abrem canais diretos; não há servidor de envio, banco ou ERP. O Instagram principal é o link indicado pelo cliente; o perfil mencionado no material antigo também fica registrado na configuração.
 
