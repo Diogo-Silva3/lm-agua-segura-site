@@ -37,11 +37,11 @@ export function Hero() {
         />
       </motion.div>
       <div className="bg-hero-overlay absolute inset-0" />
-      <div aria-hidden className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-cyan/20 blur-3xl" />
+      <div aria-hidden className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-cyan/10 blur-3xl" />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-40 pt-36 sm:px-8">
         <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
-          <motion.span variants={item} className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
+          <motion.span variants={item} className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-deep/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
             <span className="h-2 w-2 rounded-full bg-eco" /> Tecnologia ambiental
           </motion.span>
           <motion.h1 variants={item} className="mt-6 text-4xl font-extrabold leading-[1.08] text-ice sm:text-5xl lg:text-7xl">
@@ -58,7 +58,7 @@ export function Hero() {
             <a href="/#orcamento" className="inline-flex items-center justify-center gap-2 rounded-xl bg-ice px-6 py-4 font-semibold text-deep transition-transform hover:-translate-y-0.5">
               <FileText className="h-5 w-5" /> Solicitar orçamento
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center justify-center gap-2 rounded-xl px-6 py-4 font-semibold text-ice transition-colors hover:bg-ice/20">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ice/30 bg-transparent px-6 py-4 font-semibold text-ice transition-all hover:bg-ice/10">
               <MessageCircle className="h-5 w-5" /> Fale conosco
             </a>
           </motion.div>
@@ -71,7 +71,7 @@ export function Hero() {
               variants={item}
               whileHover={reduce ? {} : { y: -6, rotateX: 6, rotateY: -6 }}
               style={{ transformPerspective: 800 }}
-              className="glass flex items-center gap-3 rounded-2xl px-4 py-4 text-ice"
+              className="flex items-center gap-3 rounded-2xl border border-ice/20 bg-deep/30 px-4 py-4 text-ice transition-all hover:border-ice/40 hover:bg-deep/50"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-water"><Icon className="h-5 w-5" /></span>
               <span className="text-sm font-semibold">{label}</span>

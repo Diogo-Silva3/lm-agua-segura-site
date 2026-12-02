@@ -87,9 +87,9 @@
   --cyan: oklch(0.71 0.13 218);
   --ice: oklch(0.98 0.006 220);
   --eco: oklch(0.63 0.17 149);
-  --gradient-water: linear-gradient(120deg, var(--ocean), var(--cyan));
-  --gradient-hero: linear-gradient(180deg, color-mix(in oklab, var(--deep) 55%, transparent) 0%, color-mix(in oklab, var(--deep) 80%, transparent) 60%, var(--deep) 100%);
-  --shadow-glow: 0 18px 40px -12px color-mix(in oklab, var(--cyan) 55%, transparent);
+  --gradient-water: linear-gradient(135deg, var(--ocean) 0%, color-mix(in oklch, var(--ocean) 70%, var(--cyan) 30%) 50%, var(--cyan) 100%);
+  --gradient-hero: linear-gradient(180deg, color-mix(in oklab, var(--deep) 40%, transparent) 0%, color-mix(in oklab, var(--deep) 70%, transparent) 50%, var(--deep) 100%);
+  --shadow-glow: 0 12px 32px -10px color-mix(in oklab, var(--cyan) 40%, transparent);
   --background: var(--ice);
   --foreground: oklch(0.29 0.07 243);
   --card: oklch(1 0 0);

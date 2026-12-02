@@ -57,7 +57,7 @@ export function About() {
             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
               <img src={directorPhoto.url} alt="Luiz Mário Lourenço em uma instalação de tratamento de água" width={321} height={321} loading="lazy" className="aspect-square w-full object-cover" />
               <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-deep/10 to-transparent" />
-              <div className="glass absolute inset-x-5 bottom-5 rounded-2xl p-5 text-ice">
+              <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-deep/90 p-5 text-ice shadow-xl">
                 <p className="font-display text-lg font-bold">{siteConfig.technicalDirector}</p>
                 <p className="mt-1 text-sm text-ice/75">Diretor técnico · LM Água Segura</p>
               </div>
@@ -65,17 +65,42 @@ export function About() {
           </motion.div>
         </div>
 
-        {/* Missão, visão, valores */}
+        {/* Missão, visão, valores - 3 variações de estilo */}
         <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mt-24 grid gap-5 md:grid-cols-3">
-          {pillars.map(({ icon: Icon, title, text }) => (
-            <motion.li key={title} variants={fade} whileHover={tilt} style={{ transformPerspective: 900 }}
-              className="group relative overflow-hidden rounded-3xl bg-deep p-8 text-ice shadow-xl">
-              <div aria-hidden className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan/20 blur-2xl transition-transform duration-700 group-hover:scale-150" />
-              <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-water shadow-glow"><Icon className="h-7 w-7" /></span>
-              <h3 className="relative mt-6 text-2xl font-bold">{title}</h3>
-              <p className="relative mt-3 leading-relaxed text-ice/75">{text}</p>
-            </motion.li>
-          ))}
+          {pillars.map(({ icon: Icon, title, text }, index) => {
+            // Variação 1: Fundo escuro com gradiente (Missão)
+            if (index === 0) {
+              return (
+                <motion.li key={title} variants={fade} whileHover={tilt} style={{ transformPerspective: 900 }}
+                  className="group relative overflow-hidden rounded-3xl bg-deep p-8 text-ice shadow-xl">
+                  <div aria-hidden className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan/10 blur-3xl transition-transform duration-700 group-hover:scale-125" />
+                  <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-water shadow-glow"><Icon className="h-7 w-7" /></span>
+                  <h3 className="relative mt-6 text-2xl font-bold">{title}</h3>
+                  <p className="relative mt-3 leading-relaxed text-ice/75">{text}</p>
+                </motion.li>
+              );
+            }
+            // Variação 2: Borda + fundo claro (Visão)
+            if (index === 1) {
+              return (
+                <motion.li key={title} variants={fade} whileHover={tilt} style={{ transformPerspective: 900 }}
+                  className="group relative overflow-hidden rounded-3xl border-2 border-ocean/30 bg-ice p-8 shadow-xl transition-all hover:border-ocean/60 hover:shadow-2xl">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ocean text-ice"><Icon className="h-7 w-7" /></span>
+                  <h3 className="mt-6 text-2xl font-bold text-deep">{title}</h3>
+                  <p className="mt-3 leading-relaxed text-deep/75">{text}</p>
+                </motion.li>
+              );
+            }
+            // Variação 3: Gradiente muito sutil de fundo (Valores)
+            return (
+              <motion.li key={title} variants={fade} whileHover={tilt} style={{ transformPerspective: 900 }}
+                className="group relative overflow-hidden rounded-3xl bg-linear-to-br from-eco/5 via-cyan/3 to-ocean/5 p-8 shadow-xl transition-shadow hover:shadow-2xl">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-eco text-ice"><Icon className="h-7 w-7" /></span>
+                <h3 className="mt-6 text-2xl font-bold text-deep">{title}</h3>
+                <p className="mt-3 leading-relaxed text-deep/75">{text}</p>
+              </motion.li>
+            );
+          })}
         </motion.ul>
 
         {/* Diferenciais */}
@@ -85,20 +110,29 @@ export function About() {
             <h3 className="mt-3 text-2xl font-extrabold text-deep sm:text-4xl">Por que escolher a LM Água Segura</h3>
           </motion.div>
           <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {differentials.map(({ icon: Icon, title, text }, index) => (
-              <motion.li 
-                key={title} 
-                variants={fade} 
-                whileHover={reduce ? {} : { y: -6 }}
-                className="group rounded-2xl border border-deep/10 bg-card p-6 transition-shadow hover:shadow-glow"
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
-              >
-                <Icon className="h-8 w-8 text-ocean transition-colors group-hover:text-eco" />
-                <h4 className="mt-4 font-display font-bold text-deep">{title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-deep/70">{text}</p>
-              </motion.li>
-            ))}
+            {differentials.map(({ icon: Icon, title, text }, index) => {
+              // Alterna entre 2 estilos para quebrar monotonia
+              const isEven = index % 2 === 0;
+              
+              return (
+                <motion.li 
+                  key={title} 
+                  variants={fade} 
+                  whileHover={reduce ? {} : { y: -6 }}
+                  className={isEven 
+                    ? "group rounded-2xl border border-ocean/20 bg-card p-6 transition-all hover:border-ocean/40 hover:shadow-lg"
+                    : "group rounded-2xl bg-ocean/5 p-6 transition-all hover:bg-ocean/10 hover:shadow-lg"
+                  }
+                >
+                  <Icon className={isEven 
+                    ? "h-8 w-8 text-ocean transition-colors group-hover:text-eco"
+                    : "h-8 w-8 text-eco transition-colors group-hover:text-ocean"
+                  } />
+                  <h4 className="mt-4 font-display font-bold text-deep">{title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-deep/70">{text}</p>
+                </motion.li>
+              );
+            })}
           </motion.ul>
         </div>
       </div>
