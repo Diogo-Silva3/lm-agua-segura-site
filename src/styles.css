@@ -188,6 +188,3 @@
 @keyframes wave-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @utility animate-wave { animation: wave-move 14s linear infinite; }
 @utility animate-wave-slow { animation: wave-move 22s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .animate-wave, .animate-wave-slow { animation: none; }
-}

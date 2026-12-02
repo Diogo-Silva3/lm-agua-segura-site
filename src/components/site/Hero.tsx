@@ -26,14 +26,28 @@ export function Hero() {
 
   return (
     <section id="inicio" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-deep">
-      <motion.div style={{ y, scale }} className="absolute inset-0">
-        <img
+      <motion.div 
+        style={{ y, scale }} 
+        className="absolute inset-0"
+      >
+        <motion.img
           src={heroImg}
           alt="Estação de tratamento de água com tanques circulares ao entardecer"
           width={1920}
           height={1088}
           fetchPriority="high"
           className="h-full w-full object-cover"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            x: [0, -40, 0],
+            y: [0, -20, 0]
+          }}
+          transition={{
+            duration: 15,
+            ease: "easeInOut",
+            repeat: Infinity,
+            repeatDelay: 0
+          }}
         />
       </motion.div>
       <div className="bg-hero-overlay absolute inset-0" />
